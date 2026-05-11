@@ -1,0 +1,50 @@
+# OpenAlex Faculty Matcher
+
+A Streamlit cloud app for helping prospective graduate students identify institution-affiliated researchers whose recent publications match a research area.
+
+## What it does
+
+- Searches OpenAlex works by institution and research-area text.
+- Extracts institution-affiliated authors from matching works.
+- Ranks likely faculty/PI matches using publication count, recency, last-author/corresponding-author signal, and citations.
+- Shows publications by year, topics, keywords, representative publications, and similar profiles.
+- Exports results as CSV.
+
+## Important caveat
+
+OpenAlex indexes authors and works. It does not reliably label formal professors or PIs. This tool identifies likely faculty/researcher matches based on publication and affiliation signals. Students should verify current faculty status on department websites.
+
+## Deploy on Streamlit Cloud
+
+1. Create a GitHub repo.
+2. Upload all files and folders from this package.
+3. In Streamlit Cloud, create a new app from the repo.
+4. Set the main file path to:
+
+```text
+streamlit_app.py
+```
+
+5. Add this to Streamlit secrets:
+
+```toml
+OPENALEX_API_KEY = "your_openalex_api_key_here"
+```
+
+6. Deploy or reboot the app.
+
+## Required repo structure
+
+```text
+profmatch/
+  streamlit_app.py
+  requirements.txt
+  runtime.txt
+  app/
+    __init__.py
+    openalex_client.py
+    matching.py
+  .streamlit/
+    config.toml
+    secrets.toml.example
+```

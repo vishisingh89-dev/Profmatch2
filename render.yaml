@@ -1,0 +1,47 @@
+# Deployment Guide
+
+## Streamlit Cloud
+
+1. Upload the full folder contents to GitHub.
+2. Go to Streamlit Cloud.
+3. Select your GitHub repo.
+4. Set the main file path to:
+
+```text
+streamlit_app.py
+```
+
+5. Open App settings > Secrets and add:
+
+```toml
+OPENALEX_API_KEY = "your_openalex_api_key_here"
+```
+
+6. Save and reboot the app.
+
+## Common errors
+
+### `NameError: streamlit>=1.35`
+
+This means the package list was accidentally pasted into `streamlit_app.py`.
+
+Fix:
+- `streamlit_app.py` must contain Python app code.
+- `requirements.txt` must contain package names.
+
+### `ModuleNotFoundError: No module named 'app'`
+
+This means the `app/` folder was not uploaded.
+
+Your repo must include:
+
+```text
+app/
+  __init__.py
+  openalex_client.py
+  matching.py
+```
+
+### No API key detected
+
+Add `OPENALEX_API_KEY` in Streamlit Cloud secrets.
